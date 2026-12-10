@@ -24,6 +24,30 @@
           "value": "从第六项起，每一项由此前四项确定。这条递推式刻画了任意长度条带上的单缺陷着色计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The left and right boundaries do not wrap, and below the bottom row there are no diagonal bonds. The recurrence begins at six and uses no predecessor below two.",
+        "correspondence": {
+          "conclusion": "The target asserts the signed four-lag equality over the integers at every natural shift of the first source index six.",
+          "correspondence": "For a natural m, n = m + 6 is the physical row count and its four preceding counts use m + 5, m + 4, m + 3 and m + 2.",
+          "definitions": "Finite arrays over three available labels, all three prescribed bond families, the exact defect budget and row-major first occurrences each have a direct Lean counterpart.",
+          "hypotheses": "The strip has four columns, open boundaries and no vertical bonds. The array must satisfy exactly one equal-color bond and canonical color numbering.",
+          "reviewer": "site-review-B0tlkzYghgflhXKDZR8ntOPjHKyDTuoXUooWhSrYwEE",
+          "scope": "The registered assertion is the first empirical formula. The ordinary generating function, recurrence minimality, other widths and other defect budgets are outside its scope.",
+          "source_statement": "The NAME fixes the counting sequence, OFFSET starts it at one, and the first FORMULA line asserts an empirical recurrence at every integer index greater than five."
+        },
+        "dependencies": "The frozen proposition depends on Mathlib finite types and integer arithmetic. The proposed proof imports the pinned TrureTuring result separately.",
+        "domains": "Positive heights index the source sequence. Lean uses finite index and color types, natural cardinalities, and integer arithmetic in the recurrence.",
+        "evidence": {
+          "audit_sha256": "e5b0ecb76b914f804d12fc21dfbb81941908a103a999271c34ab733bda9f4882",
+          "owner_pull_request": 1,
+          "proposal_sha256": "40022f74271cc886e785d35257177bce603ceded631b208a151589221b36ee74"
+        },
+        "nonvacuity": "The canonical one-row word 0010 meets the exact defect budget. The quantified recurrence includes the actual first index and all larger indices.",
+        "preparer": "site-publication-6db050f73528639ca6bbbd011dfa9a440aa2efd8",
+        "reviewer": "site-review-B0tlkzYghgflhXKDZR8ntOPjHKyDTuoXUooWhSrYwEE",
+        "source_sha256": "77ac227baef459ec56605f81735266c6f08286e4c122d7419dc0c08dec0822da",
+        "target_digest": "949cc6f7a0c26393593a44e0e8a1f8a50be0044695e05d6cc7b65b500056f768"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "6db050f73528639ca6bbbd011dfa9a440aa2efd8",
         "sha256": "77ac227baef459ec56605f81735266c6f08286e4c122d7419dc0c08dec0822da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "949cc6f7a0c26393593a44e0e8a1f8a50be0044695e05d6cc7b65b500056f768"
     }
   }
