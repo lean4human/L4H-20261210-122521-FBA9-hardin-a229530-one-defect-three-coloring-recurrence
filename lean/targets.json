@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122521-FBA9-hardin-a229530-one-defect-three-coloring-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Take an array with $n\\ge 1$ rows and four columns. Join two cells by a bond when their columns are consecutive and their row indices differ by at most one. Let $a(n)$ count the colorings by $0,1,2$ with exactly one bond joining cells of the same color. Read the array row by row, from left to right in each row, and number the colors in order of first appearance, starting at $0$.\n\nDoes the following recurrence hold for every integer $n\\ge 6$?\n$$\na(n)=14a(n-1)-57a(n-2)+56a(n-3)-16a(n-4)\n$$",
+          "title": "Hardin’s OEIS A229530 one-defect three-coloring recurrence conjecture",
+          "value": "Four preceding counts determine each subsequent count from index six onward. The proposed recurrence describes the exact one-defect counts on strips of arbitrary length."
+        },
+        "zh": {
+          "statement": "取一个有 $n\\ge 1$ 行、4 列的阵列。若两个格子分处相邻两列，且行下标之差的绝对值至多为 1，就在它们之间连一条边。令 $a(n)$ 为用 $0,1,2$ 着色、且恰有一条边的两端同色的着色数。按行从上到下、每行从左到右读取阵列，按颜色首次出现的顺序从 $0$ 开始编号。\n\n下式是否对所有整数 $n\\ge 6$ 成立？\n$$\na(n)=14a(n-1)-57a(n-2)+56a(n-3)-16a(n-4)\n$$",
+          "title": "Hardin 的 OEIS A229530 单缺陷三着色递推猜想",
+          "value": "从第六项起，每一项由此前四项确定。这条递推式刻画了任意长度条带上的单缺陷着色计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A229530, first FORMULA line (“Empirical: a(n) = … for n>5”). NAME defines the colorings and OFFSET is 1.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin’s OEIS entry labels the recurrence empirical. The TrureTuring team proves it for the full range in D5.S3.StatisticalMechanics.Potts.CrossedStripDefects.HardinA229530Strip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "6db050f73528639ca6bbbd011dfa9a440aa2efd8",
+        "sha256": "77ac227baef459ec56605f81735266c6f08286e4c122d7419dc0c08dec0822da"
+      },
+      "state": "preparing",
+      "target_digest": "949cc6f7a0c26393593a44e0e8a1f8a50be0044695e05d6cc7b65b500056f768"
+    }
+  }
 }
