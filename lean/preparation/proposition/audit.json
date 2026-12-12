@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the array has one row of four cells. Lean defines the count at n = 0 as well, and the recurrence only uses indices from two onward.",
+      "clause": "array-domain",
+      "conclusion": "The finite universe contains each assignment once before filtering, so the count ranges over the literal population of arrays.",
+      "definitions": "A coloring maps Fin n × Fin 4 to Fin 3, which gives zero-based row and column indices and precisely three available labels.",
+      "dependencies": "Finite types and Finset.univ fix the array size and palette independently of the OEIS data and the recurrence being asserted.",
+      "hypotheses": "The width is four and the height is n. Every height appearing in the recurrence also satisfies the source condition of positivity.",
+      "nonvacuity": "The one-row assignment 0010 fills the finite domain and meets both the canonical and exact-one-defect conditions.",
+      "quantifiers": "The array definition ranges over every positive integer height, with the row and column indices bounded by their finite types.",
+      "scope_and_credit": "The fixed width and three available labels come from Hardin’s OEIS NAME. The sequence starts at index one by its OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton row has three horizontal bonds and no diagonal bonds. At the outer columns no wraparound pair is generated.",
+      "clause": "open-strip-bonds",
+      "conclusion": "Each horizontal or diagonal bond contributes exactly once to the traversal. Vertical bonds are excluded because each pair changes columns.",
+      "definitions": "The horizontal set uses increasing column pairs. The between set contains the decreasing column pairs and their swaps.",
+      "dependencies": "The column-pair Finsets fix the orientations, and tailDefects adds a between-row term only when a next row exists.",
+      "hypotheses": "Both endpoints are in the array. List.ofFn supplies its actual rows, and the recursion combines each row only with its successor.",
+      "nonvacuity": "A two-row array has six horizontal bonds and six diagonal bonds, so all three bond directions occur at an allowed height.",
+      "quantifiers": "There are three adjacent column pairs in each row, and the diagonal bond families range over all existing successive row pairs.",
+      "scope_and_credit": "Hardin’s NAME specifies horizontal, diagonal and antidiagonal connections. The frozen archive lists the three bounded endpoint pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero and multiple defects are excluded, even if several monochromatic bonds share an endpoint.",
+      "clause": "one-monochromatic-bond",
+      "conclusion": "The defect predicate accepts exactly those arrays with one monochromatic bond in any of the three allowed edge directions.",
+      "definitions": "A defect is a bond with equal endpoint colors. The local bondDefects filter counts each such bond once.",
+      "dependencies": "The bond sets and recursive aggregation determine the total. Equality to one is imposed directly before taking the cardinality.",
+      "hypotheses": "The total defect count must equal one exactly, and canonical first-occurrence numbering is the separate conjunct.",
+      "nonvacuity": "The canonical one-row word 0010 has its sole defect on the leftmost horizontal bond, so the filter is satisfiable.",
+      "quantifiers": "The filter evaluates the number of equal-color bonds for every candidate array in the finite universe before taking cardinality.",
+      "scope_and_credit": "The phrase exactly one mistake is Hardin’s condition, instantiated here as one monochromatic bond in the specified strip graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A coloring that uses just zero and one is permitted. The missing label two imposes no obligation, and two cannot occur first.",
+      "clause": "row-major-canonical",
+      "conclusion": "The first used color is zero and each first occurrence introduces the next label. The filter retains those normalized assignments.",
+      "definitions": "The order lifted along finProdFinEquiv makes the column index vary fastest, and canonical orders the first occurrences within Fin 3.",
+      "dependencies": "The lifted order determines cell precedence for the canonical predicate, while the row list determines the adjacent row pairs for the count.",
+      "hypotheses": "The array uses labels zero through two and requires earlier occurrences only of labels below a color that actually appears.",
+      "nonvacuity": "In 0010 the first one follows a zero, and the condition is satisfied even though two never appears.",
+      "quantifiers": "For every cell i and every label b below its color, there must be a strictly earlier cell j of color b.",
+      "scope_and_credit": "Hardin’s NAME requires row-major first appearances. The frozen assumption about an initial segment makes that convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first instance is at six, with predecessor indices five down to two. An assertion at five would be outside the source range.",
+      "clause": "recurrence-index",
+      "conclusion": "The proposition asserts the equality for the entire range, which gives the affirmative direction of the original question.",
+      "definitions": "The OEIS index is the physical row count. The quantified Lean variable is its shift by six.",
+      "dependencies": "The shift uses natural addition for indices and is separate from the signed arithmetic on the sequence values.",
+      "hypotheses": "The empirical qualification n > 5 gives the lower bound on integer indices. There is no upper bound or further premise.",
+      "nonvacuity": "The natural quantifier has the instance m = 0, which tests the first actual sequence index and uses four defined predecessors.",
+      "quantifiers": "Every integer index at least six equals m + 6 for a unique natural m, and Lean ranges over every such m.",
+      "scope_and_credit": "The first FORMULA line in Hardin’s entry and the archive’s issue 31121 specify the same unbounded range of integer indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index this specializes to a(6) = 14a(5) − 57a(4) + 56a(3) − 16a(2), with integer subtraction.",
+      "clause": "signed-recurrence",
+      "conclusion": "The coefficients at lags one through four are respectively 14, −57, 56 and −16, and Lean asserts the same signed equality.",
+      "definitions": "Each value is the natural cardinality of the same canonical one-defect population, lifted to the integers for the equality.",
+      "dependencies": "The explicit left-hand coercion to ℤ determines the type of the products and subtractions, and the lag is expressed by natural index addition.",
+      "hypotheses": "All four lags are inside the source domain at every index from six onward. The statement assumes no initial values or transfer identities.",
+      "nonvacuity": "The source’s displayed values give 185808 on both sides of the first instance, and the formal goal requires every later instance as well.",
+      "quantifiers": "The equality relates the value at every allowable index to its four immediately preceding values, with one common shift.",
+      "scope_and_credit": "Hardin’s first empirical FORMULA line is this recurrence. The pinned TrureTuring result supplies its affirmative solution. Barker’s generating function is a separate obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "40022f74271cc886e785d35257177bce603ceded631b208a151589221b36ee74",
+  "repository": "lean4human/L4H-20261210-122521-FBA9-hardin-a229530-one-defect-three-coloring-recurrence",
+  "reviewer_operation": "site-review-B0tlkzYghgflhXKDZR8ntOPjHKyDTuoXUooWhSrYwEE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript stipulates the width-four array, the three-label palette, the full open-boundary bond set, an exact budget of one equal-color bond, and row-major first-occurrence normalization. The target retains each of those ingredients. Its integer equality has all four signed coefficients at the stated lags, and its natural shift covers precisely the integer indices from six onward. The first OEIS FORMULA line is this recurrence. The second is Colin Barker’s separately attributed generating function and lies outside the registered proposition.",
+  "source_digest": "77ac227baef459ec56605f81735266c6f08286e4c122d7419dc0c08dec0822da",
+  "target_id": "proposition"
+}

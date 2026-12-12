@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take an array with $n\\ge 1$ rows and four columns.",
+      "id": "array-domain",
+      "lean_fragment": "(Finset.univ.filter fun A : Fin n × Fin 4 → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The undirected bonds join $(i,j)$ to $(i,j+1)$, $(i,j)$ to $(i+1,j+1)$, and $(i,j+1)$ to $(i+1,j)$ whenever both cells lie in the array. Each such bond is counted once. The array has open boundaries and no vertical bonds.",
+      "id": "open-strip-bonds",
+      "lean_fragment": "def HardinA229530Target.horizontal : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.image fun j : Fin 3 => (j.castSucc, j.succ)\n\n/-- One diagonal direction between adjacent rows. -/\ndef HardinA229530Target.antidiagonal : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.image fun j : Fin 3 => (j.succ, j.castSucc)\n\n/-- Both diagonal directions between adjacent rows. -/\ndef HardinA229530Target.between : Finset (Fin 4 × Fin 4) :=\n  HardinA229530Target.antidiagonal ∪ HardinA229530Target.antidiagonal.image Prod.swap\n\n/-- Count the specified bonds whose two colors agree. -/\ndef HardinA229530Target.bondDefects {q k : ℕ}\n    (E : Finset (Fin k × Fin k)) (r t : HardinA229530Target.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef HardinA229530Target.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    HardinA229530Target.Row q k → List (HardinA229530Target.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    HardinA229530Target.bondDefects V r t + HardinA229530Target.bondDefects H t t +\n      HardinA229530Target.tailDefects H V t ts\n\ndef HardinA229530Target.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (HardinA229530Target.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => HardinA229530Target.bondDefects H r r + HardinA229530Target.tailDefects H V r rs",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the colorings by $0,1,2$ with exactly one bond joining cells of the same color.",
+      "id": "one-monochromatic-bond",
+      "lean_fragment": "HardinA229530Target.defects HardinA229530Target.horizontal HardinA229530Target.between\n      (List.ofFn fun i j => A (i, j)) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read the array row by row, from left to right in each row, and number the colors in order of first appearance, starting at $0$.",
+      "id": "row-major-canonical",
+      "lean_fragment": "def HardinA229530Target.canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- The literal one-defect count with row-major color introduction. -/\ndef HardinA229530Target.a (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 4 → Fin 3 =>\n    @HardinA229530Target.canonical (Fin n × Fin 4)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229530Target.canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 4 → Fin 3 =>\n    HardinA229530Target.defects HardinA229530Target.horizontal HardinA229530Target.between\n      (List.ofFn fun i j => A (i, j)) = 1 ∧\n    (@HardinA229530Target.canonical (Fin n × Fin 4)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following recurrence hold for every integer $n\\ge 6$?",
+      "id": "recurrence-index",
+      "lean_fragment": "  ∀ n : ℕ,\n    (HardinA229530Target.a (n + 6) : ℤ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\na(n)=14a(n-1)-57a(n-2)+56a(n-3)-16a(n-4)\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "    (HardinA229530Target.a (n + 6) : ℤ) =\n      14 * HardinA229530Target.a (n + 5) - 57 * HardinA229530Target.a (n + 4) +\n        56 * HardinA229530Target.a (n + 3) - 16 * HardinA229530Target.a (n + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6db050f73528639ca6bbbd011dfa9a440aa2efd8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement encodes the literal array and bond sets and asserts the proposed integer recurrence over the full range beginning at six.",
+      "credit": "R. H. Hardin authored OEIS A229530, which labels the recurrence empirical. The pinned TrureTuring theorem gives the full recurrence. Colin Barker separately supplied the empirical generating function.",
+      "motivation": "This count is a finite strip coloring problem. A fixed recurrence determines longer-strip counts from a fixed number of preceding values.",
+      "statement": "Take an array with $n\\ge 1$ rows and four columns. Join two cells by a bond when their columns are consecutive and their row indices differ by at most one. Let $a(n)$ count the colorings by $0,1,2$ with exactly one bond joining cells of the same color. Read the array row by row, from left to right in each row, and number the colors in order of first appearance, starting at $0$.\n\nDoes the following recurrence hold for every integer $n\\ge 6$?\n$$\na(n)=14a(n-1)-57a(n-2)+56a(n-3)-16a(n-4)\n$$",
+      "title": "Hardin’s OEIS A229530 one-defect three-coloring recurrence conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 直接刻画阵列、边和颜色首次出现顺序，并断言从第六项起的完整整数递推式。",
+      "credit": "R. H. Hardin 撰写 OEIS A229530，条目把递推式标为经验公式。TrureTuring 的固定声明证明完整递推式。Colin Barker 另给出经验生成函数。",
+      "motivation": "有限条带上的单缺陷着色形成一个计数数列。固定递推关系让较长条带的计数由固定数目的前项决定。",
+      "statement": "取一个有 $n\\ge 1$ 行、4 列的阵列。若两个格子分处相邻两列，且行下标之差的绝对值至多为 1，就在它们之间连一条边。令 $a(n)$ 为用 $0,1,2$ 着色、且恰有一条边的两端同色的着色数。按行从上到下、每行从左到右读取阵列，按颜色首次出现的顺序从 $0$ 开始编号。\n\n下式是否对所有整数 $n\\ge 6$ 成立？\n$$\na(n)=14a(n-1)-57a(n-2)+56a(n-3)-16a(n-4)\n$$",
+      "title": "Hardin 的 OEIS A229530 单缺陷三着色递推猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122521-FBA9-hardin-a229530-one-defect-three-coloring-recurrence",
+  "review_scope": {
+    "boundary_cases": "The left and right boundaries do not wrap, and below the bottom row there are no diagonal bonds. The recurrence begins at six and uses no predecessor below two.",
+    "correspondence": {
+      "conclusion": "The target asserts the signed four-lag equality over the integers at every natural shift of the first source index six.",
+      "correspondence": "For a natural m, n = m + 6 is the physical row count and its four preceding counts use m + 5, m + 4, m + 3 and m + 2.",
+      "definitions": "Finite arrays over three available labels, all three prescribed bond families, the exact defect budget and row-major first occurrences each have a direct Lean counterpart.",
+      "hypotheses": "The strip has four columns, open boundaries and no vertical bonds. The array must satisfy exactly one equal-color bond and canonical color numbering.",
+      "reviewer": "site-review-B0tlkzYghgflhXKDZR8ntOPjHKyDTuoXUooWhSrYwEE",
+      "scope": "The registered assertion is the first empirical formula. The ordinary generating function, recurrence minimality, other widths and other defect budgets are outside its scope.",
+      "source_statement": "The NAME fixes the counting sequence, OFFSET starts it at one, and the first FORMULA line asserts an empirical recurrence at every integer index greater than five."
+    },
+    "dependencies": "The frozen proposition depends on Mathlib finite types and integer arithmetic. The proposed proof imports the pinned TrureTuring result separately.",
+    "domains": "Positive heights index the source sequence. Lean uses finite index and color types, natural cardinalities, and integer arithmetic in the recurrence.",
+    "nonvacuity": "The canonical one-row word 0010 meets the exact defect budget. The quantified recurrence includes the actual first index and all larger indices.",
+    "preparer": "site-publication-6db050f73528639ca6bbbd011dfa9a440aa2efd8",
+    "reviewer": "site-review-B0tlkzYghgflhXKDZR8ntOPjHKyDTuoXUooWhSrYwEE",
+    "source_sha256": "77ac227baef459ec56605f81735266c6f08286e4c122d7419dc0c08dec0822da",
+    "target_digest": "949cc6f7a0c26393593a44e0e8a1f8a50be0044695e05d6cc7b65b500056f768"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A229530, first FORMULA line (“Empirical: a(n) = … for n>5”). NAME defines the colorings and OFFSET is 1.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin’s OEIS entry labels the recurrence empirical. The TrureTuring team proves it for the full range in D5.S3.StatisticalMechanics.Potts.CrossedStripDefects.HardinA229530Strip.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "6db050f73528639ca6bbbd011dfa9a440aa2efd8",
+    "sha256": "77ac227baef459ec56605f81735266c6f08286e4c122d7419dc0c08dec0822da"
+  },
+  "source_digest": "77ac227baef459ec56605f81735266c6f08286e4c122d7419dc0c08dec0822da",
+  "sources": {
+    "README.md": {
+      "sha256": "77ac227baef459ec56605f81735266c6f08286e4c122d7419dc0c08dec0822da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A row of width k with q possible colors. -/\nabbrev HardinA229530Target.Row (q k : ℕ) := Fin k → Fin q\n\n/-- Consecutive columns in a single row. -/\ndef HardinA229530Target.horizontal : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.image fun j : Fin 3 => (j.castSucc, j.succ)\n\n/-- One diagonal direction between adjacent rows. -/\ndef HardinA229530Target.antidiagonal : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.image fun j : Fin 3 => (j.succ, j.castSucc)\n\n/-- Both diagonal directions between adjacent rows. -/\ndef HardinA229530Target.between : Finset (Fin 4 × Fin 4) :=\n  HardinA229530Target.antidiagonal ∪ HardinA229530Target.antidiagonal.image Prod.swap\n\n/-- Count the specified bonds whose two colors agree. -/\ndef HardinA229530Target.bondDefects {q k : ℕ}\n    (E : Finset (Fin k × Fin k)) (r t : HardinA229530Target.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef HardinA229530Target.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    HardinA229530Target.Row q k → List (HardinA229530Target.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    HardinA229530Target.bondDefects V r t + HardinA229530Target.bondDefects H t t +\n      HardinA229530Target.tailDefects H V t ts\n\ndef HardinA229530Target.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (HardinA229530Target.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => HardinA229530Target.bondDefects H r r + HardinA229530Target.tailDefects H V r rs\n\n/-- Each smaller color must occur strictly earlier in the chosen order. -/\ndef HardinA229530Target.canonical {C : Type*} [LT C] {k : ℕ} (P : C → Fin k) : Prop :=\n  ∀ i b, b < P i → ∃ j, j < i ∧ P j = b\n\n/-- The literal one-defect count with row-major color introduction. -/\ndef HardinA229530Target.a (n : ℕ) : ℕ :=\n  letI : DecidablePred (fun A : Fin n × Fin 4 → Fin 3 =>\n    @HardinA229530Target.canonical (Fin n × Fin 4)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A) :=\n    fun _ => by unfold HardinA229530Target.canonical; infer_instance\n  (Finset.univ.filter fun A : Fin n × Fin 4 → Fin 3 =>\n    HardinA229530Target.defects HardinA229530Target.horizontal HardinA229530Target.between\n      (List.ofFn fun i j => A (i, j)) = 1 ∧\n    (@HardinA229530Target.canonical (Fin n × Fin 4)\n      (LinearOrder.lift' finProdFinEquiv finProdFinEquiv.injective).toLT 3 A)).card\n\n/-- The empirical OEIS A229530 recurrence at every index of at least six. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA229530Target.a (n + 6) : ℤ) =\n      14 * HardinA229530Target.a (n + 5) - 57 * HardinA229530Target.a (n + 4) +\n        56 * HardinA229530Target.a (n + 3) - 16 * HardinA229530Target.a (n + 2)\n",
+    "state": "preparing",
+    "target_digest": "949cc6f7a0c26393593a44e0e8a1f8a50be0044695e05d6cc7b65b500056f768"
+  },
+  "target_id": "proposition"
+}
